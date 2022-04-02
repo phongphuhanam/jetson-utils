@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 2.8)
 # determine if jetson-utils is being built as a submodule inside another repo,
 # or if it's being build standalone (if the later, we need to do some configuration)
 get_directory_property(hasParent PARENT_DIRECTORY)
-
+cmake_policy(SET CMP0002 OLD)
 if(hasParent)
 	message("-- jetson-utils:  building as submodule, ${hasParent}")
 else()
@@ -66,9 +66,9 @@ endif()
 option(ENABLE_NVMM "Enable use of NVMM zero-copy memory in video and camera streaming" ON)
 message("-- NVMM zero-copy memory:  ENABLE_NVMM=${ENABLE_NVMM}")
 
-if(ENABLE_NVMM)
-	add_definitions(-DENABLE_NVMM)
-endif()
+# if(ENABLE_NVMM)
+# 	add_definitions(-DENABLE_NVMM)
+# endif()
 
 # additional paths for includes and libraries
 include_directories(${PROJECT_INCLUDE_DIR}/jetson-utils)
@@ -81,7 +81,7 @@ file(GLOB jetsonUtilitySources *.cpp camera/*.cpp codec/*.cpp cuda/*.cu cuda/*.c
 file(GLOB jetsonUtilityIncludes *.h *.hpp camera/*.h codec/*.h cuda/*.h cuda/*.cuh display/*.h image/*.h image/*.inl input/*.h network/*.h threads/*.h threads/*.inl video/*.h)
 
 cuda_add_library(jetson-utils SHARED ${jetsonUtilitySources})
-target_link_libraries(jetson-utils GL GLU GLEW gstreamer-1.0 gstapp-1.0 gstpbutils-1.0 nvbuf_utils ${CUDA_nppicc_LIBRARY})	
+target_link_libraries(jetson-utils GL GLU GLEW gstreamer-1.0 gstapp-1.0 gstpbutils-1.0  ${CUDA_nppicc_LIBRARY})	
 
 # transfer all headers to the include directory 
 file(MAKE_DIRECTORY ${PROJECT_INCLUDE_DIR}/jetson-utils)
