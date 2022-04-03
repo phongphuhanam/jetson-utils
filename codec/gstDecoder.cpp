@@ -524,6 +524,7 @@ bool gstDecoder::buildLaunchStr()
 	else if( uri.protocol == "rtsp" )
 	{
 		ss << "rtspsrc location=" << uri.string;
+		ss << " drop-on-latency=true";
 		ss << " latency=" << mOptions.rtspLatency;
 		ss << " ! queue ! ";
 		
