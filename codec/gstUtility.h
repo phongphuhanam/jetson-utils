@@ -79,7 +79,7 @@ const char* gst_codec_to_string( videoOptions::Codec codec );
 const char* gst_format_to_string( imageFormat format );
 
 
-#if NV_TENSORRT_MAJOR >= 8 && NV_TENSORRT_MINOR >= 4
+#if NV_TENSORRT_MAJOR >= 8 && NV_TENSORRT_MINOR >= 0
 
 /**
  * Use nvv4l2 codecs for JetPack 5 and newer

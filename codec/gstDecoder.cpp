@@ -589,7 +589,7 @@ bool gstDecoder::buildLaunchStr()
 	// resize if requested
 	if( mCustomSize || mOptions.flipMethod != videoOptions::FLIP_NONE )
 	{
-		ss << "nvvidconv";
+		ss << "nvvideoconvert";
 
 		if( mOptions.flipMethod != videoOptions::FLIP_NONE )
 			ss << " flip-method=" << (int)mOptions.flipMethod;
@@ -615,7 +615,7 @@ bool gstDecoder::buildLaunchStr()
 	#ifndef ENABLE_NVMM
 		// V4L2 codecs only output NVMM memory
 		// so if NVMM is disabled, put it through nvvidconv first
-		ss << " ! nvvidconv ! video/x-raw";
+		ss << " ! nvvideoconvert ! video/x-raw";
 	#endif
 	#endif
 	

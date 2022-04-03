@@ -66,16 +66,16 @@ endif()
 option(ENABLE_NVMM "Enable use of NVMM zero-copy memory in video and camera streaming" ON)
 message("-- NVMM zero-copy memory:  ENABLE_NVMM=${ENABLE_NVMM}")
 
-# if(ENABLE_NVMM)
-# 	add_definitions(-DENABLE_NVMM)
-# endif()
+if(ENABLE_NVMM)
+	add_definitions(-DENABLE_NVMM)
+endif()
 
 # additional paths for includes and libraries
 include_directories(${PROJECT_INCLUDE_DIR}/jetson-utils)
 include_directories(/usr/include/gstreamer-1.0 /usr/include/glib-2.0 /usr/include/libxml2 /usr/lib/aarch64-linux-gnu/gstreamer-1.0/include /usr/lib/x86_64-linux-gnu/gstreamer-1.0/include/ /usr/lib/aarch64-linux-gnu/glib-2.0/include/ /usr/lib/x86_64-linux-gnu/glib-2.0/include/)
 
-link_directories(/usr/lib/aarch64-linux-gnu/tegra)
-
+# link_directories(/usr/lib/aarch64-linux-gnu/tegra)
+link_directories(/usr/lib/x86_64-linux-gnu/)
 # build library
 file(GLOB jetsonUtilitySources *.cpp camera/*.cpp codec/*.cpp cuda/*.cu cuda/*.cpp display/*.cpp image/*.cpp input/*.cpp network/*.cpp threads/*.cpp video/*.cpp)
 file(GLOB jetsonUtilityIncludes *.h *.hpp camera/*.h codec/*.h cuda/*.h cuda/*.cuh display/*.h image/*.h image/*.inl input/*.h network/*.h threads/*.h threads/*.inl video/*.h)

@@ -270,7 +270,7 @@ bool gstEncoder::buildLaunchStr()
 #ifdef GST_CODECS_V4L2
 	// the V4L2 encoders expect NVMM memory, so use nvvidconv to convert it
 	if( mOptions.codec != videoOptions::CODEC_MJPEG )
-		ss << "nvvidconv ! video/x-raw(memory:NVMM) ! ";
+		ss << "nvvideoconvert ! video/x-raw(memory:NVMM) ! ";
 #endif
 	
 	// select hardware codec to use
