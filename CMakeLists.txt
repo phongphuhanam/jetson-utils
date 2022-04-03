@@ -39,6 +39,7 @@ else()
 
 	if(CUDA_VERSION_MAJOR GREATER 10)
 		message("-- CUDA ${CUDA_VERSION_MAJOR} detected, enabling SM_87")
+		set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS}; -gencode arch=compute_86,code=sm_86)
 		set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS}; -gencode arch=compute_87,code=sm_87)
 	endif()
 	
