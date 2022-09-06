@@ -1,4 +1,4 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 #
 # Copyright (c) 2019, NVIDIA CORPORATION. All rights reserved.
 #
@@ -21,8 +21,9 @@
 # DEALINGS IN THE SOFTWARE.
 #
 
-import jetson.utils
 import argparse
+
+from jetson_utils import glDisplay, gstCamera
 
 
 # parse the command line
@@ -36,19 +37,21 @@ opt = parser.parse_args()
 print(opt)
 
 # create display window
-display = jetson.utils.glDisplay()
+display = glDisplay()
 
 # create camera device
-camera = jetson.utils.gstCamera(opt.width, opt.height, opt.camera)
+camera = gstCamera(opt.width, opt.height, opt.camera)
 
 # open the camera for streaming
 camera.Open()
 
 # capture frames until user exits
 while display.IsOpen():
-	image, width, height = camera.CaptureRGBA()
+	# image, width, height = camera.CaptureRGBA(zeroCopy=False)
+	image, width, height = camera.Capture(format="rgb8")
+	print(image, image.timestamp)
 	display.RenderOnce(image, width, height)
-	display.SetTitle("{:s} | {:d}x{:d} | {:.1f} FPS".format("Camera Viewer", width, height, display.GetFPS()))
+	display.SetTitle("{:s} | {:d}x{:d} | {:.3f} sec | {:.1f} FPS".format("Camera Viewer", width, height, image.timestamp / 1.0e+9, display.GetFPS()))
 	
 # close the camera
 camera.Close()
